@@ -1,0 +1,93 @@
+[
+  {
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1_score": 0.8,
+    "tp_count": 24,
+    "fp_count": 12,
+    "fn_count": 0,
+    "mean_delay_sec": 8.488,
+    "far_per_hour": 104.62,
+    "total_triggers": 141,
+    "latency_ms": 0.0012,
+    "algorithm": "CUSUM"
+  },
+  {
+    "precision": 0.5454545454545454,
+    "recall": 1.0,
+    "f1_score": 0.7058823529411764,
+    "tp_count": 24,
+    "fp_count": 20,
+    "fn_count": 0,
+    "mean_delay_sec": 8.603,
+    "far_per_hour": 174.37,
+    "total_triggers": 149,
+    "latency_ms": 0.0018,
+    "algorithm": "EWMA"
+  },
+  {
+    "precision": 0.9285714285714286,
+    "recall": 0.5416666666666666,
+    "f1_score": 0.6842105263157894,
+    "tp_count": 13,
+    "fp_count": 1,
+    "fn_count": 11,
+    "mean_delay_sec": 1.813,
+    "far_per_hour": 8.72,
+    "total_triggers": 16,
+    "latency_ms": 1.0444,
+    "algorithm": "BOCPD"
+  },
+  {
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "f1_score": 0.8,
+    "tp_count": 16,
+    "fp_count": 0,
+    "fn_count": 8,
+    "mean_delay_sec": 7.893,
+    "far_per_hour": 0.0,
+    "total_triggers": 45,
+    "latency_ms": 10.4462,
+    "algorithm": "IsolationForest"
+  },
+  {
+    "precision": 0.4666666666666667,
+    "recall": 0.875,
+    "f1_score": 0.608695652173913,
+    "tp_count": 21,
+    "fp_count": 24,
+    "fn_count": 3,
+    "mean_delay_sec": 7.457,
+    "far_per_hour": 209.24,
+    "total_triggers": 111,
+    "latency_ms": 0.5743,
+    "algorithm": "OneClassSVM"
+  },
+  {
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1_score": 0.75,
+    "tp_count": 18,
+    "fp_count": 6,
+    "fn_count": 6,
+    "mean_delay_sec": 11.903,
+    "far_per_hour": 52.31,
+    "total_triggers": 39,
+    "latency_ms": 0.0106,
+    "algorithm": "AdaptiveCUSUM"
+  },
+  {
+    "precision": 0.6,
+    "recall": 0.75,
+    "f1_score": 0.6666666666666665,
+    "tp_count": 18,
+    "fp_count": 12,
+    "fn_count": 6,
+    "mean_delay_sec": 11.903,
+    "far_per_hour": 104.62,
+    "total_triggers": 45,
+    "latency_ms": 0.0021,
+    "algorithm": "AdaptiveEWMA"
+  }
+]

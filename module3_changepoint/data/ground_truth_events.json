@@ -1,0 +1,314 @@
+[
+  {
+    "event_id": "evt_001",
+    "session_id": "test_s0_sub12",
+    "start_sec": 26.8,
+    "end_sec": 44.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "right_wrist_x",
+      "kinetic_energy"
+    ]
+  },
+  {
+    "event_id": "evt_002",
+    "session_id": "test_s0_sub12",
+    "start_sec": 56.8,
+    "end_sec": 74.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "kinetic_energy",
+      "right_wrist_y"
+    ]
+  },
+  {
+    "event_id": "evt_003",
+    "session_id": "test_s0_sub12",
+    "start_sec": 86.8,
+    "end_sec": 99.2,
+    "duration_sec": 12.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "left_wrist_y",
+      "right_wrist_y"
+    ]
+  },
+  {
+    "event_id": "evt_004",
+    "session_id": "test_s0_sub12",
+    "start_sec": 111.8,
+    "end_sec": 129.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "presence_ratio",
+      "posture_stability_sec",
+      "pitch_drop"
+    ]
+  },
+  {
+    "event_id": "evt_005",
+    "session_id": "test_s0_sub13",
+    "start_sec": 26.8,
+    "end_sec": 44.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "nose_y",
+      "pitch_drop",
+      "confidence_score"
+    ]
+  },
+  {
+    "event_id": "evt_006",
+    "session_id": "test_s0_sub13",
+    "start_sec": 56.8,
+    "end_sec": 74.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "kinetic_energy",
+      "left_wrist_y"
+    ]
+  },
+  {
+    "event_id": "evt_007",
+    "session_id": "test_s0_sub13",
+    "start_sec": 86.8,
+    "end_sec": 99.2,
+    "duration_sec": 12.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "left_wrist_y",
+      "right_wrist_y"
+    ]
+  },
+  {
+    "event_id": "evt_008",
+    "session_id": "test_s0_sub13",
+    "start_sec": 111.8,
+    "end_sec": 129.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "presence_ratio",
+      "right_wrist_y",
+      "kinetic_energy"
+    ]
+  },
+  {
+    "event_id": "evt_009",
+    "session_id": "test_s1_sub12",
+    "start_sec": 26.8,
+    "end_sec": 44.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "right_wrist_x",
+      "kinetic_energy"
+    ]
+  },
+  {
+    "event_id": "evt_010",
+    "session_id": "test_s1_sub12",
+    "start_sec": 56.8,
+    "end_sec": 74.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "kinetic_energy",
+      "right_wrist_y"
+    ]
+  },
+  {
+    "event_id": "evt_011",
+    "session_id": "test_s1_sub12",
+    "start_sec": 86.8,
+    "end_sec": 99.2,
+    "duration_sec": 12.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "left_wrist_y",
+      "right_wrist_y"
+    ]
+  },
+  {
+    "event_id": "evt_012",
+    "session_id": "test_s1_sub12",
+    "start_sec": 111.8,
+    "end_sec": 129.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "presence_ratio",
+      "posture_stability_sec",
+      "pitch_drop"
+    ]
+  },
+  {
+    "event_id": "evt_013",
+    "session_id": "test_s1_sub13",
+    "start_sec": 26.8,
+    "end_sec": 44.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "nose_y",
+      "pitch_drop",
+      "confidence_score"
+    ]
+  },
+  {
+    "event_id": "evt_014",
+    "session_id": "test_s1_sub13",
+    "start_sec": 56.8,
+    "end_sec": 74.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "kinetic_energy",
+      "left_wrist_y"
+    ]
+  },
+  {
+    "event_id": "evt_015",
+    "session_id": "test_s1_sub13",
+    "start_sec": 86.8,
+    "end_sec": 99.2,
+    "duration_sec": 12.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "left_wrist_y",
+      "right_wrist_y"
+    ]
+  },
+  {
+    "event_id": "evt_016",
+    "session_id": "test_s1_sub13",
+    "start_sec": 111.8,
+    "end_sec": 129.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "presence_ratio",
+      "right_wrist_y",
+      "kinetic_energy"
+    ]
+  },
+  {
+    "event_id": "evt_017",
+    "session_id": "test_s2_sub12",
+    "start_sec": 26.8,
+    "end_sec": 44.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "right_wrist_x",
+      "kinetic_energy"
+    ]
+  },
+  {
+    "event_id": "evt_018",
+    "session_id": "test_s2_sub12",
+    "start_sec": 56.8,
+    "end_sec": 74.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "kinetic_energy",
+      "right_wrist_y"
+    ]
+  },
+  {
+    "event_id": "evt_019",
+    "session_id": "test_s2_sub12",
+    "start_sec": 86.8,
+    "end_sec": 99.2,
+    "duration_sec": 12.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "left_wrist_y",
+      "right_wrist_y"
+    ]
+  },
+  {
+    "event_id": "evt_020",
+    "session_id": "test_s2_sub12",
+    "start_sec": 111.8,
+    "end_sec": 129.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "presence_ratio",
+      "posture_stability_sec",
+      "pitch_drop"
+    ]
+  },
+  {
+    "event_id": "evt_021",
+    "session_id": "test_s2_sub13",
+    "start_sec": 26.8,
+    "end_sec": 44.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "nose_y",
+      "pitch_drop",
+      "confidence_score"
+    ]
+  },
+  {
+    "event_id": "evt_022",
+    "session_id": "test_s2_sub13",
+    "start_sec": 56.8,
+    "end_sec": 74.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "kinetic_energy",
+      "left_wrist_y"
+    ]
+  },
+  {
+    "event_id": "evt_023",
+    "session_id": "test_s2_sub13",
+    "start_sec": 86.8,
+    "end_sec": 99.2,
+    "duration_sec": 12.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "confidence_score",
+      "left_wrist_y",
+      "right_wrist_y"
+    ]
+  },
+  {
+    "event_id": "evt_024",
+    "session_id": "test_s2_sub13",
+    "start_sec": 111.8,
+    "end_sec": 129.2,
+    "duration_sec": 17.6,
+    "event_type": "posture_change",
+    "top_contributing_features": [
+      "presence_ratio",
+      "right_wrist_y",
+      "kinetic_energy"
+    ]
+  }
+]

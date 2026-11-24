@@ -1,0 +1,55 @@
+{
+  "dataset_name": "MultiPosture-Test-Stream",
+  "total_windows": 4026,
+  "total_stream_duration_sec": 804.0,
+  "total_normal_duration_sec": 412.8,
+  "total_normal_hours": 0.1147,
+  "event_count": 24,
+  "evaluation_tolerance_sec": 3.0,
+  "sample_rate_step_hz": 5.0,
+  "micro_movement_spike_ratio_normal": 0.172,
+  "sessions": {
+    "test_s0_sub12": {
+      "total_windows": 671,
+      "duration_sec": 134.0,
+      "normal_duration_sec": 68.8,
+      "dt_step_sec": 0.2,
+      "event_count": 4
+    },
+    "test_s0_sub13": {
+      "total_windows": 671,
+      "duration_sec": 134.0,
+      "normal_duration_sec": 68.8,
+      "dt_step_sec": 0.2,
+      "event_count": 4
+    },
+    "test_s1_sub12": {
+      "total_windows": 671,
+      "duration_sec": 134.0,
+      "normal_duration_sec": 68.8,
+      "dt_step_sec": 0.2,
+      "event_count": 4
+    },
+    "test_s1_sub13": {
+      "total_windows": 671,
+      "duration_sec": 134.0,
+      "normal_duration_sec": 68.8,
+      "dt_step_sec": 0.2,
+      "event_count": 4
+    },
+    "test_s2_sub12": {
+      "total_windows": 671,
+      "duration_sec": 134.0,
+      "normal_duration_sec": 68.8,
+      "dt_step_sec": 0.2,
+      "event_count": 4
+    },
+    "test_s2_sub13": {
+      "total_windows": 671,
+      "duration_sec": 134.0,
+      "normal_duration_sec": 68.8,
+      "dt_step_sec": 0.2,
+      "event_count": 4
+    }
+  }
+}

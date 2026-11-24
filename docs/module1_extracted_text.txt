@@ -1,0 +1,381 @@
+=== PAGE 1 ===
+Báo Cáo Kỹ Thuật Module 1: Trích Xuất & Chuẩn Hóa Đặc Trưng Tư Thế
+FocusBuddy Robot Companion AI Syem — Pipeline Architecture 2.0  
+Tài liệu đặc tả giải thuật, mô hình hóa toán học và kiến trúc phần mềm Module 1
+Mục lục
+   - 3.1. Theo vết điểm mốc (MediaPipe Pose Tracking)
+   - 3.2. Không gian Tọa độ Chuẩn hóa Hình học (Geometric Inriance Normalization)
+   - 3.3. Động học Vi chuyển động (Micro-moment Kinematics & Kinetic Energy)
+   - 3.4. Chỉ số Tư thế Đầu xấp xỉ (Geometric Head Pose Proxies)
+   - 3.5. Bộ bấm giờ Ổn định & Tỷ lệ Hiện diện (Stability Timer & Presence Ratio)
+   - 3.6. Gộp Cực đại Theo Thời gian (Temporal Max-Pooling)
+1. Tổng Quan & Đặt Vấn Đề
+Trong môi trường bàn học và không gian làm việc thực tế, hệ thống robot đồng hành (Robot Companion) quan
+sát tư thế của người dùng thông qua camera đơn sắc/RGB (Webcam hoặc camera nhúng góc rộng). Tuy nhiên,
+bài toán giám sát tư thế ngồi học đối mặt với các thách thức biến thiên hình học nghiêm trọng:
+1. Tổng Quan & Đặt Vấn Đề (Problem Statement & Motition)
+2. Kiến Trúc Pipeline Tổng Thể (Syem Architecture)
+3. Nền Tảng Toán Học & Chi Tiết Giải Thuật (Mathematical Formulation)
+4. Đặc Tả Vector Đặc Trưng 16 Chiều (16-D Feature Vector Specification)
+5. Thiết Kế Mã Nguồn & Kiến Trúc Hướng Đối Tượng (Sore Architecture)
+6. Kết Quả Thực Nghiệm & Kiểm Chứng Tính Bất Biến (Experimental Verification)
+7. Giao Tiếp Hệ Thống & Tích Hợp Module 2 (Downream Integration)
+1. Biến thiên khoảng cách và góc đặt camera: Người dùng có thể ngồi gần (chiếm trọn khung hình) hoặc lùi xa
+(kích thước cơ thể co nhỏ); camera có thể được gắn trên bàn học, màn hình laptop, hoặc thân robot ở các
+góc nghiêng khác nhau.
+2. Sự dịch chuyển cơ thể tịnh tiến: Khi người học trượt ghế, đổi vị trí ngồi từ trái sang phải, toàn bộ tọa độ pixel
+ của các khớp cơ thể bị dịch chuyển một đại lượng lớn.(𝑥𝑝𝑥, 𝑦𝑝𝑥)
+
+=== PAGE 2 ===
+Mục tiêu cốt lõi của Module 1:
+2. Kiến Trúc Pipeline Tổng Thể
+Pipeline Module 1 được tổ chức thành một chuỗi 6 giai đoạn xử lý tuyến tính, tách biệt hoàn toàn giữa tầng xử lý
+hình ảnh và tầng toán học hình học:
+3. Mục tiêu của Module 2 (LSTM-Autoencoder): Mô hình Deep Learning phía sau cần học chuỗi thời gian biểu
+diễn sự mỏi mệt, gù lưng, mất tập trung, cựa quậy mất trật tự (relessness/fidgeting). Nếu đưa trực tiếp tọa
+độ pixel thô, mạng nơ-ron sẽ bị nhầm lẫn giữa sự tịnh tiến của ghế ngồi/khoảng cách xa gần với sự thay đổi
+tư thế thực sự.
+[Raw Pixel Coordinates]
+(Biến thiên theo góc đặt camera, khoảng cách ngồi, vị trí ghế)  │       
+▼       
+[Module 1: Geometric Normalization & Kinematics Engine]
+Loại bỏ hoàn toàn tịnh tiến và tỉ lệ khoảng cách; trích xuất động năng &)  │       
+(hướng đầu
+▼       
+[Invariant 16-D Behavioral Feature Vector]
+(Chỉ phản ánh biến dạng hình học tư thế và vi chuyển động thực sự)  │       
+▼       
+[Module 2: Temporal Anomaly Detector / LSTM-Autoencoder]
+Tiếp nhận luồng video (30 FPS) từ camera hoặc file ghi hình.
+Trích xuất 19 điểm mốc giải phẫu phần thân trên và khuôn mặt bằng MediaPipe Pose.
+Chuẩn hóa bất biến hình học (Translation & Scale Inriant) dựa trên gốc tọa độ i và độ rộng i.
+Tính toán vi động học (vận tốc khớp, động năng cựa quậy , góc nghiêng đầu Yaw/Pitch).𝐸𝑘
+Gộp mẫu theo thời gian (Temporal Max-Pooling 3:1) nhằm giảm  tải tính toán (từ 30 FPS xuống 10 FPS)
+nhưng vẫn bắt trọn các xung động vi mô (micro-moments).
+3×
+Đóng gói ctor đặc trưng 16 chiều (16-D Feature Vector) chuẩn hóa sẵn sàng cấp phát trực tiếp cho Module
+2.
+
+=== PAGE 3 ===
+4. Kinematics & Proxies
+3. Geometric Inriance
+2. Pose Tracking
+1. Video Ingeion
+Video Frame / Webcam
+Stream @ 30 FPS
+MediaPipe Pose Landmark
+Detector
+19 Upper-body Keypoints &
+Confidence
+Origin: Shoulder Center
+Midpoint
+Scale: Euclidean Shoulder
+Wih
+Normalized 2D Coordinates
+z_t,j
+Extremity Joint Velocities v_t Head Proxies: Yaw Ratio &Pitch Drop
+
+=== PAGE 4 ===
+6. Downream Packaging6. Downream Packaging
+5. Temporal Max-Pooling5. Temporal Max-Pooling
+Extremity Kinetic Energy E_k
+Poure Stability Timer &
+Presence Ratio
+Max-Pool Stride 3 @ E_k
+argmax
+Inriant 16-D Feature Vector
+@ 10 FPS
+Module 2: LSTM-Autoencoder
+3. Nền Tảng Toán Học & Chi Tiết Giải Thuật
+3.1. Theo vết điểm mốc (MediaPipe Pose Tracking)
+Hệ thống định tuyến ảnh RGB vào mô hình MediaPipe BlazePose. Điểm mốc giải phẫu được lập chỉ mục và lọc lấy
+19 điểm mốc phần trên cơ thể:
+
+=== PAGE 5 ===
+3.2. Không gian Tọa độ Chuẩn hóa Hình học (Geometric Invariance Normalization)
+Để triệt tiêu hoàn toàn sự thay đổi kích thước do khoảng cách ngồi xa/gần và sự tịnh tiến do di chuyển ghế ngồi,
+Module 1 thiết lập một Hệ tọa độ cơ thể quy chiếu ảo (Virtual Body Frame):
+1. Gốc tọa độ vai ảo (Virtual Shoulder Center Origin)
+Gốc tọa độ  được chọn là trung điểm nối giữa hai khớp i trái  và i phải :
+2. Thước đo tỉ lệ cơ thể (Shoulder Width Gauge)
+Độ rộng i được đo bằng khoảng cách Euclid giữa hai khớp i:
+Bảo vệ suy biến (Epsilon Clamping): Nhằm tránh phép chia cho 0 khi người dùng quay lưng hoặc nghiêng góc
+ dẫn đến hai i trùng nhau trên ảnh chiếu 2D, hệ số tỉ lệ được ràng buộc:
+ớ
+3. Tọa độ chuẩn hóa bất biến (Normalized Coordinates)
+Mỗi điểm mốc  được chiếu vào hệ tọa độ chuẩn hóa theo công thức:
+Tính chất cơ bản của phép biến đổi:
+ 
+Khuôn mặt: Mũi (Nose - 0), Khóe mắt trong/tâm/ngoài trái & phải ( 1-6), Tai trái & phải ( 7-8), Khóe
+miệng trái & phải ( 9-10).
+Thân trên & Tay: Vai trái & phải ( 11-12), Khuỷu tay trái & phải ( 13-14), Cổ tay trái & phải ( 15-16),
+Khớp hông trái & phải ( 23-24).
+Mỗi điểm mốc  tại thời điểm  cung cấp tọa độ chuẩn hóa sơ bộ của ảnh  cùng
+điểm tin cậy .
+𝑗 𝑡 𝑝𝑖𝑚𝑔𝑡,𝑗 = (𝑥𝑗, 𝑦𝑗) ∈ [0, 1]2
+𝑐𝑡,𝑗 ∈ [0, 1]
+𝑜𝑡 𝑝𝑡,left_shoulder 𝑝𝑡,right_shoulder
+𝑜𝑡 = 𝑝𝑡,left_shoulder + 𝑝𝑡,right_shoulder2 ∈ ℝ2
+𝑠𝑡 = ‖𝑝𝑡,right_shoulder − 𝑝𝑡,left_shoulder‖2 = √(𝑥𝑟 − 𝑥𝑙)2 + (𝑦𝑟 − 𝑦𝑙)2
+90∘
+˜𝑠𝑡 = max(𝑠𝑡, 𝜖), v i 𝜖 = 10−6
+𝑗
+𝑧𝑡,𝑗 = 𝑝𝑡,𝑗 − 𝑜𝑡
+˜𝑠𝑡
+∈ ℝ2
+Tịnh tiến: Trọng tâm hai i luôn cố định tại gốc tọa độ:
+𝑧𝑡,left_shoulder + 𝑧𝑡,right_shoulder
+2 = (0.0, 0.0)
+
+=== PAGE 6 ===
+ 
+3.3. Động học Vi chuyển động (Micro-movement Kinematics & Kinetic Energy)
+Sự mất tập trung, mệt mỏi hoặc bồn chồn (fidgeting) được phản ánh rõ rệt qua vận tốc và động năng của các chi
+ngoại vi (cổ tay, khuỷu tay).
+1. Vận tốc khớp chuẩn hóa (Joint Velocity)
+Với chu kỳ lấy mẫu , ctor vận tốc chuẩn hóa của điểm mốc  là:
+2. Động năng chi ngoại vi (Extremity Kinetic Energy )
+Tập hợp các khớp ngoại vi được xác định gồm cổ tay và khuỷu tay:
+Chỉ số động năng vi mô  được định nghĩa là trung bình bình phương độ lớn vận tốc của các chi ngoại vi:
+3.4. Chỉ số Tư thế Đầu xấp xỉ (Geometric Head Pose Proxies)
+Không cần tải thêm mô hình 3D Head Pose đắt đỏ (như 3DDFA hay Perspecti-n-Point giải thuật phức tạp),
+Module 1 tận dụng tính đối xứng giải phẫu 2D để xây dựng hai chỉ số định hướng đầu:
+1. Tỷ số quay đầu ngang (Yaw Proxy - Asymmetry Ratio)
+Dựa trên sự bất đối xứng khoảng cách từ mũi tới hai tai:
+Co giãn tỉ lệ: Khoảng cách giữa hai i trong không gian mới luôn đồng nhất tuyệt đối bằng 1 đơn vị:
+‖𝑧𝑡,right_shoulder − 𝑧𝑡,left_shoulder‖2 ≡ 1.0
+Vai trái luôn nằm tại tọa độ xấp xỉ  và i phải tại  (tùy góc quay), triệt tiêu sai số zoom
+ống kính và khoảng cách người ngồi.
+(+0.5, 0) (−0.5, 0)
+Δ𝑡 = 1FPS 𝑗
+𝑣𝑡,𝑗 = 𝑧𝑡,𝑗 − 𝑧𝑡−1,𝑗Δ𝑡 ∈ ℝ2
+𝐸𝑘
+𝐽ext = {left_wrist, right_wrist, left_elbow, right_elbow}, |𝐽ext| = 4
+𝐸𝑘(𝑡)
+𝐸𝑘(𝑡) = 1|𝐽ext| ∑𝑗∈𝐽ext ‖𝑣𝑡,𝑗‖22
+Khi người dùng ngồi tập trung, yên tĩnh:  (thường ).𝐸𝑘(𝑡) → 0 < 0.05
+Khi người dùng cựa quậy, gãi đầu, rung lắc cánh tay:  xuất hiện các gai nhọn (spikes) vượt ngưỡng
+.
+𝐸𝑘(𝑡)
+> 0.15
+
+=== PAGE 7 ===
+2. Độ gục đầu dọc (Pitch Proxy - Vertical Drop)
+Độ gục đầu được tính bằng khoảng cách tương đối theo trục thẳng đứng  giữa mũi và trung điểm i:
+(MediaPipe quy ước trục  hướng xuống dưới: đỉnh đầu có , i có , ngực có )
+3.5. Bộ bấm giờ Ổn định & Tỷ lệ Hiện diện (Stability Timer & Presence Ratio)
+1. Bộ bấm giờ tư thế ổn định ( posture_stability_sec)
+Biến trạng thái nội tại tích lũy thời gian người dùng duy trì tư thế ngồi học liên tục mà không có vi chuyển động
+giật cục:
+(Ngưỡng thực nghiệm )
+2. Tỷ lệ hiện diện trong cửa sổ trượt ( presence_ratio)
+Theo dõi trạng thái rời bàn học trong cửa sổ  ames gần nhất:
+3.6. Gộp Cực đại Theo Thời gian (Temporal Max-Pooling)
+𝑑𝐿 = ‖𝑧𝑡,nose − 𝑧𝑡,left_ear‖2, 𝑑𝑅 = ‖𝑧𝑡,nose − 𝑧𝑡,right_ear‖2
+yaw_ratio(𝑡) = 𝑑𝐿 − 𝑑𝑅
+𝑑𝐿 + 𝑑𝑅 + 𝜖 ∈ [−1, 1]
+: Mặt nhìn thẳng vào màn hình/sách.yaw_ratio ≈ 0.0
+: Người dùng đang ngoảnh mặt sang trái hoặc sang phải (mất tập trung).|yaw_ratio| > 0.35
+𝑌
+pitch_drop(𝑡) = 𝑧 (𝑦)𝑡,nose − 𝑧 (𝑦)𝑡,shoulder_center = 𝑧 (𝑦)𝑡,nose − 0.0 = 𝑧 (𝑦)𝑡,nose
+𝑌 𝑦 < 0 𝑦 = 0 𝑦 > 0
+Bình thường khi ngồi thẳng:  đến .𝑧 (𝑦)𝑡,nose ≈ −0.45 −0.35
+Khi cúi gập đầu sát bàn, ngủ gục hoặc trượt người xuống ghế:  tăng dần tiệm cận  hoặc .𝑧 (𝑦)𝑡,nose −0.10 > 0.0
+posture_stability_sec(𝑡) = { ế ặ ô á ệượ ạ0.0, n u 𝐸𝑘(𝑡) > 𝐸𝑘,threshold ho c kh ng ph t hi nposture_stability_sec(𝑡 − 1) + Δ𝑡, ng c l i
+𝐸𝑘,threshold = 0.15
+𝑊 = 30
+presence_ratio(𝑡) = 1𝑊 𝑊 −1∑𝑘=0 𝕀(detected𝑡−𝑘) ∈ [0.0, 1.0]
+: Cảnh báo người học đã rời khỏi ghế.presence_ratio < 0.5
+
+=== PAGE 8 ===
+Để tối ưu hóa chi phí tính toán cho mạng LSTM-Autoencoder ở Module 2, tần số lấy mẫu cần được hạ từ 30 FPS
+xuống 10 FPS (tỉ số nén ).
+Tuy nhiên, nếu sử dụng phép lấy mẫu cách quãng đơn thuần (Decimation / Subsampling: chọn ame thứ
+) hoặc lấy trung bình (Arage Pooling), các hành vi cựa quậy ngắn (vi chuyển động diễn ra trong 
+ames như giật mình, gãi mũi) sẽ bị bỏ sót hoặc bị làm phẳng mờ đi.
+Giải thuật Max-Pooling theo Động năng:
+Trong mỗi khối 3 ames liên tiếp :
+Vector đặc trưng của khung hình  (khung hình có động năng cực đại trong block) được chọn làm đại diện cho
+toàn bộ khối 3 ames. Giải thuật này đảm bảo:
+4. Đặc Tả Vector Đặc Trưng 16 Chiều (16-D Feature Vector Specification)
+Mỗi mẫu sau khi gộp thời gian (10 mẫu/giây) được định dạng thành một ctor số thực 16 chiều :
+| Chỉ số (Index) | Tên trường (Field Name) | Miền giá trị danh định | Ý nghĩa vật lý & Hành vi học tập |
+| :---: | :--- | :---: | :--- |
+| 0 | nose_x |  | Tọa độ ngang chuẩn hóa của mũi (độ nghiêng thân người sang hai bên) |
+| 1 | nose_y |  | Tọa độ dọc chuẩn hóa của mũi (độ cao đầu so với mức i) |
+| 2 | left_wrist_x |  | Vị trí ngang cổ tay trái trong hệ quy chiếu i |
+| 3 | left_wrist_y |  | Vị trí dọc cổ tay trái (chống cằm, đặt trên bàn, hoặc buông thõng) |
+| 4 | right_wrist_x |  | Vị trí ngang cổ tay phải trong hệ quy chiếu i |
+| 5 | right_wrist_y |  | Vị trí dọc cổ tay phải |
+| 6 | left_elbow_x |  | Độ mở rộng khuỷu tay trái (dang tay sang hai bên) |
+| 7 | left_elbow_y |  | Độ cao khuỷu tay trái |
+| 8 | right_elbow_x |  | Độ mở rộng khuỷu tay phải |
+| 9 | right_elbow_y |  | Độ cao khuỷu tay phải |
+3 : 1
+0, 3, 6 … 1 − 2
+B𝑘 = {𝑓3𝑘, 𝑓3𝑘+1, 𝑓3𝑘+2}
+𝑓 ∗ = arg max
+𝑓∈B𝑘
+𝐸𝑘(𝑓)
+𝑓 ∗
+1. Giảm kích thước chuỗi thời gian đầu vào đi  lần.3
+2. Giữ nguyên vẹn biên độ đỉnh của các hành vi cựa quậy bất thường phục vụ phát hiện dị biệt (Anomaly
+Detection) ở Module 2.
+𝐱 ∈ ℝ16
+[−0.5, 0.5]
+[−0.8, 0.0]
+[−1.5, 1.5]
+[−0.5, 2.0]
+[−1.5, 1.5]
+[−0.5, 2.0]
+[−1.2, 0.8]
+[−0.2, 1.5]
+[−0.8, 1.2]
+[−0.2, 1.5]
+
+=== PAGE 9 ===
+| 10 | kinetic_energy ( ) |  | Mức độ bồn chồn, rung lắc tay chân (thường  khi tập trung) |
+| 11 | yaw_ratio |  | Độ lệch góc quay đầu sang trái ( ) hoặc phải ( ) |
+| 12 | pitch_drop |  | Độ cúi gập đầu xuống mặt bàn / gù lưng |
+| 13 | posture_stability_sec |  | Số giây liên tục duy trì trạng thái ngồi tĩnh tại không cựa quậy |
+| 14 | presence_ratio |  | Tỷ lệ hiện diện trước camera trong cửa sổ 30 ames gần nhất |
+| 15 | confidence_score |  | Độ tin cậy trung bình của các điểm mốc từ MediaPipe |
+5. Thiết Kế Mã Nguồn & Kiến Trúc Hướng Đối Tượng
+Trong kiến trúc chuẩn hóa của dự án FocusBuddy Robot Companion, Module 1 được module hóa tại thư mục
+src/pipeline/ với các thành phần chuyên trách:
+Các Dataclass cốt lõi ( models.py)
+𝐸𝑘 [0.0, +∞) ≤ 0.05
+[−1.0, 1.0] < 0 > 0
+[−0.8, 0.2]
+[0.0, +∞)
+[0.0, 1.0]
+[0.0, 1.0]
+/src/pipeline
+models.py                # Định nghĩa cấu trúc dữ liệu Dataclasses bất biến ──├
+pose_tracker.py          # Wrapper tương tác MediaPipe Pose ──├
+geometric_normalizer.py  # Toán tử chuẩn hóa bất biến tịnh tiến và tỉ lệ ──├
+head_pose_estimator.py   # Tính toán các chỉ số Proxy định hướng đầu ──├
+temporal_pooling.py      # Bộ đệm và giải thuật Max-Pooling theo khối ──├
+module1_extractor.py     # Lớp Facade FeatureExtractor tích hợp toàn diện ──└
+from dataclasses import dataclass
+from typing import Dict, Tuple, Optional
+import numpy as np
+dataclass(frozen=True)@
+
+=== PAGE 10 ===
+Lớp Facade tích hợp ( module1_extractor.py)
+:classKeypoint
+x:float
+y:float
+confidence:float
+visible:bool
+dataclass@
+:classRawKeypointPacket
+frame_idx:int
+timestamp_sec:float
+keypoints: Dict[str, Keypoint]
+is_detected:bool
+dataclass@
+:classNormalizedFeatures
+frame_idx:int
+timestamp_sec:float
+vector_16d: np.ndarray  # shape (16,), dtype float32
+is_valid:bool
+:classFeatureExtractor
+Facade class chịu trách nhiệm tiếp nhận Frame ảnh, điều phối các"""
+""".submodules và xuất luồng vector 16-D với tần số 10 FPS
+
+=== PAGE 11 ===
+:def__init__(self, target_fps:int=10, source_fps:int=30)
+()self.tracker = PoseTracker
+()self.normalizer = GeometricNormalizer
+()self.head_estimator = HeadPoseEstimator
+self.pooler = TemporalPooler(block_size=source_fps // target_fps)
+self.stability_timer =0.0
+self.presence_window = deque(maxlen=30)
+defprocess_frame(self, frame: np.ndarray, timestamp:float)->
+:Optional[NormalizedFeatures]
+Trích xuất MediaPipe Keypoints .1 #
+packet = self.tracker.extract(frame, timestamp)
+self.presence_window.append(1.0if packet.is_detected else0.0)
+:ifnot packet.is_detected
+self.stability_timer =0.0
+return self._handle_missing_frame(timestamp)
+Chuẩn hóa hình học .2 #
+norm_kps = self.normalizer.normalize(packet.keypoints)
+Động học & Góc đầu .3 #
+kinetics = self.normalizer.compute_kinetics(norm_kps, timestamp)
+yaw, pitch = self.head_estimator.estimate(norm_kps)
+Cập nhật trạng thái ổn định .4 #
+:if kinetics.kinetic_energy >0.15
+self.stability_timer =0.0
+:else
+
+=== PAGE 12 ===
+6. Kết Quả Thực Nghiệm & Kiểm Chứng Tính Bất Biến
+Các kiểm nghiệm đơn vị (Unit Tes & Inriance Benchmarks) đã được thực hiện trong sổ tay thí nghiệm
+module_1.ipynb:
+6.1. Kiểm chứng Bất biến Co giãn (Scale Invariance Test)
+  - Tọa độ thô: Khoảng cách giữa các khớp bị thu nhỏ .
+  - Tọa độ chuẩn hóa qua Module 1: Khoảng cách i chuẩn hóa ở cả hai trường hợp đạt .
+  - Sai số tương đối giữa 2 cấu hình khoảng cách:  (triệt tiêu sai số kích thước).
+6.2. Kiểm chứng Bất biến Tịnh tiến (Translation Invariance Test)
+  - Trọng tâm i luôn được neo chính xác tại .
+  - Tọa độ tương đối của mũi, khuỷu tay và cổ tay so với thân người có độ lệch tuyệt đối .
+6.3. Kiểm chứng Nén Thời Gian & Bảo toàn Động năng (Pooling Verification)
+self.stability_timer +=(1.0/30.0)
+presence =sum(self.presence_window)/len(self.presence_window)
+Đóng gói vector 16-D tức thời .5 #
+raw_16d = self._build_vector(norm_kps, kinetics, yaw, pitch, presence)
+Gộp cực đại theo thời gian (Temporal Max-Pooling 3:1) .6 #
+pooled_feature = self.pooler.push_and_pool(raw_16d, kinetics.kinetic_energy)
+return pooled_feature
+Kịch bản: Tạo dữ liệu nhân tạo mô phỏng một người ngồi ở khoảng cách gần (độ rộng i ) và lùi xa
+(độ rộng i , camera zoom out ).
+300 px
+100 px 3×
+Kết quả:
+300%
+1.000000 ± 10−7
+Δ < 1.4 × 10−6
+Kịch bản: Mô phỏng người ngồi chính giữa khung hình  và dịch chuyển ghế sang mép
+phải .
+(𝑥 = 640, 𝑦 = 360)
+(𝑥 = 940, 𝑦 = 360)
+Kết quả:
+(0.0, 0.0)
+Δtranslation ≡ 0.0000
+Khi đưa xung động cựa quậy ngắn (thời lượng 1 ame duy nhất trong khối 3 ames):
+
+=== PAGE 13 ===
+  - Phương pháp Decimation (chọn cố định ame số 0): Bỏ sót hoàn toàn  xung động.
+  - Phương pháp Max-Pooling  của Module 1: Bắt trọn  biên độ cực đại của xung động vi mô, chuyển tiếp
+trọn vẹn đặc trưng này sang 10 FPS.
+6.4. Benchmark Thực Tế Trên Video ( Minh_Phat.MOV)
+Pipeline được kiểm thử trên luồng video người thật ngồi học:
+7. Giao Tiếp Hệ Thống & Tích Hợp Module 2
+Module 1 đóng i trò là tầng đầu tiên (Feature Preprocessing & Encoding) trong cấu trúc tổng thể của Robot
+FocusBuddy:
+100%
+𝐸𝑘 100%
+Tốc độ xử lý: Đạt  trên CPU thông thường (vượt yêu cầu thời gian thực 30 FPS).≈ 42.5 FPS
+Tính trơn tru (Smoothness): Không xuất hiện hiện tượng giật cục tọa độ; các pha cúi đầu ghi chép và ngẩng
+đầu nhìn màn hình được tách biệt rạch ròi qua tín hiệu pitch_drop và nose_y.
+[Module 1: 16-D Feature Stream @ 10 Hz]
+│                 
+▼                 
+Window size = 60 samples ~ 6.0 giây, Stride = 10) [Sliding Window Buffer]     
+(samples ~ 1.0 giây
+│                 
+▼                 
+[Module 2: Bidirectional LSTM-Autoencoder]
+Encoder: Nén cửa sổ (60, 16) thành Latent Space z (16,) ──├   
+Decoder: Tái tạo lại chuỗi gốc (60, 16) ──├   
+:Reconstruction Error (MSE) ──└   
+MSE <= Threshold: Tư thế học tập chuẩn tắc / Bình thường ──├         
+MSE >  Threshold: Phát hiện Dị thường (Gục đầu mệt mỏi / Cựa quậy mất ──└         
+tập trung / Vắng mặt)
+
+=== PAGE 14 ===
+Tài liệu này xác nhận Module 1 đã hoàn thiện đầy đủ chỉ tiêu kỹ thuật, tính bất biến toán học và giao diện lập
+trình, sẵn sàng cấp luồng dữ liệu chuẩn hóa cho công tác huấn luyện mô hình học sâu tại Module 2.

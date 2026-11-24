@@ -1,0 +1,61 @@
+{
+  "dataset_name": "MultiPosture-Real-Sitting-16D",
+  "source": "Zenodo DOI: 10.5281/zenodo.14230872 (MediaPipe Pose Heavy 3D Keypoints across 13 subjects)",
+  "participants_count": 13,
+  "sample_rate_hz": 10.0,
+  "window_size": 60,
+  "features_dim": 16,
+  "feature_names": [
+    "nose_x",
+    "nose_y",
+    "left_wrist_x",
+    "left_wrist_y",
+    "right_wrist_x",
+    "right_wrist_y",
+    "left_elbow_x",
+    "left_elbow_y",
+    "right_elbow_x",
+    "right_elbow_y",
+    "kinetic_energy",
+    "yaw_ratio",
+    "pitch_drop",
+    "posture_stability_sec",
+    "presence_ratio",
+    "confidence_score"
+  ],
+  "total_windows": 14208,
+  "splits": {
+    "train": {
+      "windows": 8658,
+      "subjects": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "anomaly_ratio": 0.0
+    },
+    "val": {
+      "windows": 1524,
+      "subjects": [
+        10,
+        11
+      ],
+      "anomaly_ratio": 0.0
+    },
+    "test": {
+      "windows": 4026,
+      "subjects": [
+        12,
+        13
+      ],
+      "anomaly_ratio": 0.4873323397913562
+    }
+  },
+  "occlusion_mask_rate": 0.05
+}

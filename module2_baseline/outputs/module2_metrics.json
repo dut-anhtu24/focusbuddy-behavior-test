@@ -1,0 +1,57 @@
+[
+  {
+    "model_name": "StatisticalBaseline",
+    "auroc": 0.6068307779990361,
+    "auprc": 0.6818842863580744,
+    "best_f1": 0.6751236244491913,
+    "best_threshold": -1.2952691316604614,
+    "latency_ms": 0.047929000575095415,
+    "param_count": 32,
+    "val_mean": 1.9117980003356934,
+    "val_std": 0.5396163463592529
+  },
+  {
+    "model_name": "LSTMAutoencoder",
+    "auroc": 0.6679203806430711,
+    "auprc": 0.7572251666644185,
+    "best_f1": 0.7071225021920667,
+    "best_threshold": -0.9173566699028015,
+    "latency_ms": 1.370735999662429,
+    "param_count": 16448,
+    "val_mean": 1.0321165323257446,
+    "val_std": 0.3535788059234619
+  },
+  {
+    "model_name": "TransformerAutoencoder",
+    "auroc": 0.7441808607732973,
+    "auprc": 0.7426264214945176,
+    "best_f1": 0.8161507352580862,
+    "best_threshold": 3.312230348587036,
+    "latency_ms": 2.153323000529781,
+    "param_count": 18160,
+    "val_mean": 0.0035256308037787676,
+    "val_std": 0.003663603914901614
+  },
+  {
+    "model_name": "CausalTCNPredictor",
+    "auroc": 0.6069160957415705,
+    "auprc": 0.6938874913138577,
+    "best_f1": 0.6553106168365389,
+    "best_threshold": -2.2461254596710205,
+    "latency_ms": 2.699793999781832,
+    "param_count": 16176,
+    "val_mean": 0.6679989695549011,
+    "val_std": 0.297400563955307
+  },
+  {
+    "model_name": "VariationalAutoencoder",
+    "auroc": 0.6088229658077108,
+    "auprc": 0.7209461569998155,
+    "best_f1": 0.668884180236039,
+    "best_threshold": -1.2603038549423218,
+    "latency_ms": 1.6709999996237457,
+    "param_count": 13264,
+    "val_mean": 1.023514986038208,
+    "val_std": 0.35793817043304443
+  }
+]

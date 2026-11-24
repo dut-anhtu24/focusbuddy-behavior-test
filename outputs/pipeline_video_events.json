@@ -1,0 +1,24 @@
+[
+  {
+    "timestamp_sec": 5.966666666666667,
+    "score": 0.0,
+    "direction": "increase",
+    "top_features": [
+      "left_elbow_x",
+      "right_wrist_x",
+      "pitch_drop"
+    ],
+    "normalized_error": 21622.378744401598
+  },
+  {
+    "timestamp_sec": 7.466666666666667,
+    "score": 0.0,
+    "direction": "increase",
+    "top_features": [
+      "kinetic_energy",
+      "left_elbow_x",
+      "right_wrist_x"
+    ],
+    "normalized_error": 144615.22606803256
+  }
+]
